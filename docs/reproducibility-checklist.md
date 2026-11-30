@@ -36,10 +36,12 @@ current Reproduce checks. Validate citation syntax with
 10, 25 and 775 variants for SRR2589044, SRR2584863 and SRR2584866 respectively;
 compare complete variant records, not just counts. Inspect HTML, PDF and MultiQC.
 
-The classmate exchange remains pending. Use the
-[peer report template](reproduce-report-template.md) to record actual commands,
-timing, full errors and undocumented steps in an issue. The course prioritizes
-the capstone exchange; LTEE can also be exchanged if time permits.
+For this LTEE release, the [classmate reproduction report](https://github.com/halalsaleh7212-spec/ltee-project/issues/11)
+records successful HTML/PDF rendering and matching variant counts after a
+WSL configuration change. Its scope and the documentation follow-up are in
+[release validation](release-validation.md#classmate-reproduction). For future
+exchanges, use the [peer report template](reproduce-report-template.md) to
+record actual commands, timing, full errors and undocumented steps in an issue.
 
 For LTEE submission, provide the GitHub repository and real release DOI.
 Follow [release validation](release-validation.md) for current archive status;

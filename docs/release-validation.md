@@ -3,7 +3,7 @@
 The tested source release, production Zenodo code archive and companion
 container/report archive were published on **2026-11-25**. Manual Zenodo
 Sandbox practice was also completed.
-The classmate exchange remains pending.
+The classmate reproduction of the source release is recorded below.
 
 ## Published source archive
 
@@ -129,16 +129,50 @@ Two disposable clones demonstrated the lesson's untracked-helper failure.
 untracked. A new clone did not contain it and `ls` failed as expected.
 Only the disposable exercise folders were removed afterward.
 
-## Remaining submission work
+## Classmate reproduction
 
-- Complete the independent classmate exchange, retain the resulting report,
-  and address any findings; use the
-  [reproduce-report template](reproduce-report-template.md).
+On 2026-11-26, CrisCorreaS [reported reproducing the project](https://github.com/halalsaleh7212-spec/ltee-project/issues/11)
+at release commit `96d49a805881da112a8f704d1f3ac91902938fe7`, using Windows
+with Ubuntu under WSL2, an Intel Core Ultra 7 155H and Pixi 0.84.2.
+
+The locked installation succeeded, seven existing raw files passed their
+SHA-256 checks, and Snakemake completed all 49 steps. Quarto initially failed
+with `No such file or directory`: the report identified an unquoted
+environment path that was truncated at the first space. These commands
+resolved the failure:
+
+```bash
+pixi config set --local detached-environments true
+pixi install --locked
+pixi install --locked -e pipeline
+pixi run reproduce
+```
+
+The rerun reused the completed analysis and generated both HTML and PDF
+reports. Counting non-header VCF records gave 25 variants for SRR2584863,
+775 for SRR2584866 and 10 for SRR2589044, matching the README. The initial
+Snakemake run took 2 minutes 44 seconds; that timing excludes installation,
+troubleshooting and rendering. Total reproduction time was not recorded.
+The logged run checked existing raw data and did not demonstrate the initial
+download. Citation validation and the Snakemake–Nextflow comparison passed
+separately in [GitHub Actions for the tested commit](https://github.com/halalsaleh7212-spec/ltee-project/actions/runs/45624345632).
+
+The requested troubleshooting steps are now in the
+[README](../README.md#windowswsl-project-paths-containing-spaces), and
+machine-specific `.pixi/config.toml` settings are excluded from Git.
+This peer report applies to the release commit above; it does not claim a
+new WSL test of later documentation changes.
+
+## Submission reminders
+
+- Retain the [classmate report](https://github.com/halalsaleh7212-spec/ltee-project/issues/11)
+  and its verification limits. Use the
+  [reproduce-report template](reproduce-report-template.md) for future checks.
 - Preserve the saved container archive and its provenance. Its workflows
   match the trusted VCFs; native Linux CI rebuilt the same specification and
   passed both workflows and HTML/PDF rendering. The archived image and CI
   rebuilds remain distinct in [container validation](containers.md).
-- Submit the repository URL and the real production DOI after completing
-  the required peer check. Do not substitute the Sandbox test DOI.
+- Submit the repository URL and the real production DOI. Do not substitute
+  the Sandbox test DOI.
 
 Source: [CBIO7501 Lesson 12](https://khanlab.bio/cbio7501-f26/pages/12-putting-it-together.html).

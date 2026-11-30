@@ -61,6 +61,44 @@ Keep `work/` and `.nextflow/` to retain Nextflow's cache. See
 [Nextflow validation](docs/nextflow-validation.md) and
 [container instructions](docs/containers.md) for details.
 
+### Windows/WSL: project paths containing spaces
+
+Install and run Pixi inside Ubuntu under WSL2. For a new checkout, prefer
+a path without spaces in your Linux home directory, such as
+`~/cbio7501/ltee-project`.
+
+If Snakemake finishes but Quarto fails with `No such file or directory`,
+check whether the project/environment path contains spaces. In the
+[classmate reproduction](https://github.com/halalsaleh7212-spec/ltee-project/issues/11),
+Quarto's environment activation script truncated the path at the first space.
+The following commands resolved that failure without moving the project.
+Run them from the project root inside Ubuntu:
+
+```bash
+pixi config set --local detached-environments true
+pixi install --locked
+pixi install --locked -e pipeline
+pixi run reproduce
+```
+
+This installs both locked environments in Pixi's cache. The local setting is
+saved in `.pixi/config.toml`, which is ignored by Git; `pixi.toml` and
+`pixi.lock` remain the shared dependency specifications. If the cache path
+also contains spaces, choose a writable absolute path without spaces instead,
+then repeat the two installation commands and `pixi run reproduce`.
+For example, when your Linux home path has no spaces:
+
+```bash
+mkdir -p "$HOME/pixi-envs"
+pixi config set --local detached-environments "$HOME/pixi-envs"
+```
+
+See the [Pixi configuration reference](https://pixi.prefix.dev/latest/reference/pixi_configuration/#detached-environments)
+for these settings. Detached environments stay outside the checkout when
+the checkout is deleted. Successful reproduction creates both
+`reports/ltee-report.html` and `reports/ltee-report.pdf`; the expected
+variant counts are listed below.
+
 ## Hardware
 
 Measured on 2026-11-25 on an Apple M4 Pro with 48 GiB RAM: the installed
@@ -127,9 +165,14 @@ are archived together at companion DOI
 [10.5281/zenodo.24533491](https://doi.org/10.5281/zenodo.24533491).
 See [container instructions](docs/containers.md) for download verification and use.
 See [release validation](docs/release-validation.md) for archive verification
-and completed checks. An independent classmate reproduce report remains
-pending; use the [peer report template](docs/reproduce-report-template.md)
-and the [reusable reproducibility checklist](docs/reproducibility-checklist.md).
+and completed checks. [CrisCorreaS reproduced the release under WSL2](https://github.com/halalsaleh7212-spec/ltee-project/issues/11)
+on 2026-11-26, generating HTML/PDF reports and matching the expected variant
+counts after the configuration change documented above. See the
+[peer reproduction record](docs/release-validation.md#classmate-reproduction)
+for the tested commit and verification limits. The
+[peer report template](docs/reproduce-report-template.md) and
+[reusable reproducibility checklist](docs/reproducibility-checklist.md)
+are available for future checks.
 The separate Zenodo Sandbox record is a practice exercise and its test DOI
 is not the project's archival DOI.
 

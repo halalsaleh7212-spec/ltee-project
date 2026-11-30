@@ -1,6 +1,5 @@
 # Pixi environments are rebuilt from pixi.lock, never committed
-.pixi/*
-!.pixi/config.toml
+.pixi/
 
 # Raw data is downloaded, not committed (see metadata/ and data/raw/README.md)
 data/raw/**
